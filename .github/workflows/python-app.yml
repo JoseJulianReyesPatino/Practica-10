@@ -6,7 +6,7 @@ on:
 
 permissions:
     contents: read
-    packages: write # Permiso para escribir en GitHub Container Registry
+    packages: write 
 
 jobs:
     test_and_build:
@@ -20,17 +20,17 @@ jobs:
             - name: Install dependencies
               run: pip install -r requirements.txt
 
-            # Verificacion de codigo con ruff
+  
             - name: Check code with ruff
               working-directory: src
               run: ruff check .
 
-            # Ejecucion de pruebas con pytest
+           
             - name: Test with pytest
               working-directory: src
               run: pytest tests.py
 
-            # Construccion de la imagen Docker
+
             - name: Login to GitHub Container Registry
               uses: docker/login-action@v3
               with:
@@ -38,7 +38,7 @@ jobs:
                 username: ${{ github.actor }}
                 password: ${{ secrets.GITHUB_TOKEN }}
 
-            # Construccion y push de la imagen Docker a GitHub Container
+
             - name: Build and push
               uses: docker/build-push-action@v6
               with:
