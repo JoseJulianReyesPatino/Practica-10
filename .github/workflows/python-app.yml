@@ -43,4 +43,4 @@ jobs:
               uses: docker/build-push-action@v6
               with:
                 push: true
-                tags: ghcr.io/${{ github.repository_owner }}/practica10:latest
+                tags: ghcr.io/josejulianreyespatino/practica-10:latest
